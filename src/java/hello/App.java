@@ -1,5 +1,6 @@
 package hello;
 
+import hello.examples.ContactForm;
 import hello.examples.Counter;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -13,9 +14,12 @@ public class App extends Application {
     @Override
     public void start(Stage stage) throws Exception {
         BorderPane root = (BorderPane) FXMLLoader.load(getClass().getResource("App.fxml"));
-        Button b1 = (Button) root.lookup("#b1");
 
+        Button b1 = (Button) root.lookup("#b1");
         b1.setOnAction(e -> root.setCenter(new Counter()));
+
+        Button b2 = (Button) root.lookup("#b2");
+        b2.setOnAction(e -> root.setCenter(new ContactForm()));
 
         Scene scene = new Scene(root, 720, 480);
         stage.setTitle("Hello JavaFX");

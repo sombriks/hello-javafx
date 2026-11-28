@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<fx:root stylesheets="@/styles/app.css"
+         xmlns="http://javafx.com/javafx"
+         xmlns:fx="http://javafx.com/fxml/1"
+         type="hello.examples.ContactForm">
+    <VBox styleClass="contact-form" prefHeight="200.0" prefWidth="100.0">
+        <Label text="Name"/>
+        <TextField fx:id="nameControl" promptText="Type the contact name"/>
+        <Label text="Address"/>
+        <TextArea fx:id="addressControl" promptText="Type the contact address" VBox.vgrow="ALWAYS"/>
+        <HBox styleClass="contact-form-actions">
+            <Button text="Cancel" onAction="#cancel"/>
+            <Button fx:id="bSave" text="Save" onAction="#save"/>
+        </HBox>
+    </VBox>
+</fx:root>
+

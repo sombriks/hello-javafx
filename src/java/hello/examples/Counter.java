@@ -8,19 +8,22 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.layout.StackPane;
 
+/**
+ * simplest one, event ingress and atomic state
+ */
 public class Counter extends StackPane implements FxmlComponent {
+
+    public Counter() {
+        loadTemplate();
+    }
 
     private final IntegerProperty count = new SimpleIntegerProperty(0);
 
     @FXML
     private Button btn;
 
-    public Counter() {
-        loadTemplate();
-    }
-
     @FXML
-    public void increment() {
+    private void increment() {
         count.set(count.get() + 1);
     }
 
