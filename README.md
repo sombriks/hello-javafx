@@ -32,7 +32,7 @@ This project has [jbang wrapper][jbwrapper], it provisions everything anywhere.
 - The `main` in [App](src/java/hello/App.java) is a lie, use _any_ other main 
   function to call that one unless you want to do manual module path 
   configuration.
-- On custom components with associated fxml templates, the use of `fx:root` 
+- On custom components with associated `fxml` templates, the use of `fx:root` 
   specifying the `type` as the component class is a good practice and IDEs will 
   use the hint to navigate between template and the Java code.
 - SceneBuilder helps.
