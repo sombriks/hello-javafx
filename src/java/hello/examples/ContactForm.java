@@ -36,7 +36,7 @@ public class ContactForm extends StackPane implements FxmlComponent {
     private final BooleanBinding validName = nameProperty.isNotEmpty();
     private final BooleanBinding validAddress = addressProperty.isNotEmpty();
     private final ObjectBinding<Contact> updatedContact = Bindings.createObjectBinding(() -> {
-        if (Strings.isNullOrEmpty(nameProperty.get()) || Strings.isNullOrEmpty(addressProperty.get())) {
+        if (nameProperty.isEmpty().or(addressProperty.isEmpty()).get()) {
             return null;
         }
         return new Contact(nameProperty.get(), addressProperty.get());
