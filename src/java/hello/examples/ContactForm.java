@@ -14,7 +14,6 @@ import javafx.scene.control.Button;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.StackPane;
-import jdk.internal.joptsimple.internal.Strings;
 
 record Contact(String name, String address) {
 }

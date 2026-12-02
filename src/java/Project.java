@@ -7,18 +7,21 @@
 
 import hello.App;
 
-void main(String... args) {
-    String mode = "run";
-    if (args.length > 0) mode = args[0];
-    var resut = switch (mode) {
-        case "run" -> {
-            App.main();
-            yield 0;
-        }
-        default -> {
-            IO.println("Unknown mode [%s]".formatted(mode));
-            yield 1;
-        }
-    };
-    System.exit(resut);
+public class Project {
+
+    public static void main(String... args) {
+        String mode = "run";
+        if (args.length > 0) mode = args[0];
+        var resut = switch (mode) {
+            case "run" -> {
+                App.main();
+                yield 0;
+            }
+            default -> {
+                IO.println("Unknown mode [%s]".formatted(mode));
+                yield 1;
+            }
+        };
+        System.exit(resut);
+    }
 }
