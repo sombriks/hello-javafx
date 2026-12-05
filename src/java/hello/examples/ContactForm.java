@@ -19,7 +19,7 @@ record Contact(String name, String address) {
 }
 
 /**
- * deep state, event ingress and derived state
+ * event ingress and derived state
  */
 public class ContactForm extends StackPane implements FxmlComponent {
     public ContactForm() {

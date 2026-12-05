@@ -3,8 +3,8 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.layout.StackPane?>
 
-<fx:root xmlns="http://javafx.com"
-         xmlns:fx="http://javafx.com"
+<fx:root xmlns="http://javafx.com/javafx"
+         xmlns:fx="http://javafx.com/fxml/1"
          stylesheets="@/styles/app.css"
          type="hello.examples.Counter">
 

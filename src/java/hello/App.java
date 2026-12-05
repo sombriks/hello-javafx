@@ -2,6 +2,7 @@ package hello;
 
 import hello.examples.ContactForm;
 import hello.examples.Counter;
+import hello.examples.LoginForm;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -20,6 +21,9 @@ public class App extends Application {
 
         Button b2 = (Button) root.lookup("#b2");
         b2.setOnAction(e -> root.setCenter(new ContactForm()));
+
+        Button b3 = (Button) root.lookup("#b3");
+        b3.setOnAction(e -> root.setCenter(new LoginForm()));
 
         Scene scene = new Scene(root, 720, 480);
         stage.setTitle("Hello JavaFX");

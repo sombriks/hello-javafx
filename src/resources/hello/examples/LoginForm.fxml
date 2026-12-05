@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import hello.examples.controls.FieldEmail?>
+<?import hello.examples.controls.FieldPassword?>
+
+<?import javafx.scene.layout.VBox?>
+
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.control.Button?>
+<fx:root xmlns="http://javafx.com/javafx"
+         xmlns:fx="http://javafx.com/fxml/1"
+         type="hello.examples.LoginForm"
+         stylesheets="@/styles/app.css">
+    <VBox styleClass="contact-form">
+        <FieldEmail/>
+        <FieldPassword/>
+        <HBox styleClass="contact-form-actions">
+            <Button text="Cancel" onAction="#cancel"/>
+            <Button text="Login" onAction="#login"/>
+        </HBox>
+    </VBox>
+</fx:root>

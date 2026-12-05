@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import hello.examples.controls.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<fx:root stylesheets="@/styles/app.css" type="hello.examples.controls.FieldEmail" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
+    <VBox>
+        <Label text="Email:" />
+        <TextField />
+    </VBox>
+</fx:root>

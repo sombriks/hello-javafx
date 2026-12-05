@@ -9,7 +9,7 @@ import javafx.scene.control.Button;
 import javafx.scene.layout.StackPane;
 
 /**
- * simplest one, event ingress and atomic state
+ * simplest event ingress and atomic state
  */
 public class Counter extends StackPane implements FxmlComponent {
 

@@ -27,6 +27,18 @@ This project has [jbang wrapper][jbwrapper], it provisions everything anywhere.
 ./jbang testApp@.
 ```
 
+On Linux, run the tests without a display or physical mouse using JavaFX's
+native headless platform (JavaFX 26 or newer):
+
+```bash
+env -u DISPLAY JBANG_APP_JAVA_OPTIONS='-Dglass.platform=Headless -Dtestfx.robot=glass' ./jbang testApp@.
+```
+
+This was validated with the project's JavaFX 27 dependency and requires neither
+Monocle nor Xvfb. Other operating systems have not been verified. TestFX may
+print JavaFX module-access exceptions during setup and cleanup, and Java may
+warn about native access; check the JUnit report for the test result.
+
 ## Noteworthy
 
 - The `main` in [App](src/java/hello/App.java) is a lie, use _any_ other main 
