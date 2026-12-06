@@ -25,7 +25,7 @@ public class FieldEmail extends StackPane implements FxmlComponent {
     @FXML
     private TextField controlEmail;
 
-    public StringProperty emailProperty() {
+    public EmailProperty emailProperty() {
         return email;
     }
 

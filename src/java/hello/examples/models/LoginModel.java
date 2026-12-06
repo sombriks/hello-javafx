@@ -4,8 +4,6 @@ import hello.examples.dtos.Login;
 import javafx.beans.binding.Bindings;
 import javafx.beans.binding.BooleanBinding;
 import javafx.beans.binding.ObjectBinding;
-import javafx.beans.property.ObjectProperty;
-import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.StringProperty;
 
 /**
@@ -14,7 +12,7 @@ import javafx.beans.property.StringProperty;
 public class LoginModel {
 
     private final EmailProperty email = new EmailProperty();
-    private final StringProperty password = new SimpleStringProperty();
+    private final PasswordProperty password = new PasswordProperty();
 
     private final BooleanBinding valid = email.isNotEmpty().and(password.isNotEmpty());
     private final ObjectBinding<Login> login = Bindings.createObjectBinding(() -> {
@@ -22,11 +20,11 @@ public class LoginModel {
         return new Login(email.get(), password.get());
     }, email, password);
 
-    public StringProperty getEmail() {
+    public EmailProperty getEmail() {
         return email;
     }
 
-    public StringProperty getPassword() {
+    public PasswordProperty getPassword() {
         return password;
     }
 

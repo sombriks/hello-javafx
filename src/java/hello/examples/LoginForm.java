@@ -49,7 +49,7 @@ public class LoginForm extends StackPane implements FxmlComponent {
     @FXML
     private void initialize() {
         fieldEmail.emailProperty().bindBidirectional(model.getEmail());
-        fieldPassword.passwordProperty().bindBidirectional(model.getPassword());
+        model.getPassword().feedbackBinding(fieldPassword.passwordProperty());
         bLogin.disableProperty().bind(model.getValid()
                 .and(fieldEmail.validBinding())
                 .and(fieldPassword.validBinding())

@@ -1,9 +1,8 @@
 package hello.examples.controls;
 
 import hello.FxmlComponent;
-import javafx.beans.binding.Bindings;
+import hello.examples.models.PasswordProperty;
 import javafx.beans.binding.BooleanBinding;
-import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.StringProperty;
 import javafx.css.PseudoClass;
 import javafx.fxml.FXML;
@@ -18,13 +17,7 @@ public class FieldPassword extends StackPane implements FxmlComponent {
         loadTemplate();
     }
 
-    private final StringProperty password = new SimpleStringProperty();
-
-    private final BooleanBinding valid = Bindings.createBooleanBinding(() -> {
-        String value = password.get();
-        return value != null && value.matches("(?=.{6,}$)(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9\\s]).*");
-    }, password);
-
+    private final PasswordProperty password = new PasswordProperty();
 
     @FXML
     private Label labelPassword;
@@ -37,13 +30,13 @@ public class FieldPassword extends StackPane implements FxmlComponent {
     }
 
     public BooleanBinding validBinding() {
-        return valid;
+        return password.validBinding();
     }
 
     @FXML
     private void initialize() {
         labelPassword.setLabelFor(controlPassword);
-        controlPassword.textProperty().bindBidirectional(password);
+        password.feedbackBinding(controlPassword.textProperty());
         password.addListener((observable, oldValue, newValue) -> updateValidationStyle());
         updateValidationStyle();
     }
@@ -51,7 +44,8 @@ public class FieldPassword extends StackPane implements FxmlComponent {
     private void updateValidationStyle() {
         String value = password.get();
         boolean filled = value != null && !value.isEmpty();
-        controlPassword.pseudoClassStateChanged(VALID, filled && valid.get());
-        controlPassword.pseudoClassStateChanged(INVALID, filled && !valid.get());
+        boolean isValid = password.validBinding().get();
+        controlPassword.pseudoClassStateChanged(VALID, filled && isValid);
+        controlPassword.pseudoClassStateChanged(INVALID, filled && !isValid);
     }
 }
