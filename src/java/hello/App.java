@@ -3,6 +3,7 @@ package hello;
 import hello.examples.ContactForm;
 import hello.examples.Counter;
 import hello.examples.LoginForm;
+import hello.examples.Pokedex;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -24,6 +25,9 @@ public class App extends Application {
 
         Button b3 = (Button) root.lookup("#b3");
         b3.setOnAction(e -> root.setCenter(new LoginForm()));
+
+        Button b4 = (Button) root.lookup("#b4");
+        b4.setOnAction(e -> root.setCenter(new Pokedex()));
 
         Scene scene = new Scene(root, 720, 480);
         stage.setTitle("Hello JavaFX");

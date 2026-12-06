@@ -13,6 +13,7 @@
             <Button fx:id="b1" text="Counter"/>
             <Button fx:id="b2" text="Contact Form"/>
             <Button fx:id="b3" text="Custom Inputs"/>
+            <Button fx:id="b4" text="Remote Data"/>
         </VBox>
     </left>
 </BorderPane>
