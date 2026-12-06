@@ -6,7 +6,7 @@
 
 <fx:root stylesheets="@/styles/app.css" type="hello.examples.controls.FieldEmail" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
     <VBox>
-        <Label text="Email:" />
-        <TextField />
+        <Label fx:id="labelEmail" text="Email:" />
+        <TextField fx:id="controlEmail" />
     </VBox>
 </fx:root>

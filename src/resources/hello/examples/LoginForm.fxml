@@ -2,21 +2,20 @@
 
 <?import hello.examples.controls.FieldEmail?>
 <?import hello.examples.controls.FieldPassword?>
-
-<?import javafx.scene.layout.VBox?>
-
-<?import javafx.scene.layout.HBox?>
+<?import hello.examples.LoginForm?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
 <fx:root xmlns="http://javafx.com/javafx"
          xmlns:fx="http://javafx.com/fxml/1"
          type="hello.examples.LoginForm"
          stylesheets="@/styles/app.css">
     <VBox styleClass="contact-form">
-        <FieldEmail/>
-        <FieldPassword/>
+        <FieldEmail fx:id="fieldEmail"/>
+        <FieldPassword fx:id="fieldPassword"/>
         <HBox styleClass="contact-form-actions">
             <Button text="Cancel" onAction="#cancel"/>
-            <Button text="Login" onAction="#login"/>
+            <Button fx:id="bLogin" text="Login" onAction="#login"/>
         </HBox>
     </VBox>
 </fx:root>

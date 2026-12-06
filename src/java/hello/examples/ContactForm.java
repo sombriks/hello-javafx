@@ -1,6 +1,7 @@
 package hello.examples;
 
 import hello.FxmlComponent;
+import hello.examples.dtos.Contact;
 import javafx.beans.binding.Bindings;
 import javafx.beans.binding.BooleanBinding;
 import javafx.beans.binding.ObjectBinding;
@@ -15,9 +16,6 @@ import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.StackPane;
 
-record Contact(String name, String address) {
-}
-
 /**
  * event ingress and derived state
  */
@@ -29,7 +27,7 @@ public class ContactForm extends StackPane implements FxmlComponent {
     // atomic states
     private final StringProperty nameProperty = new SimpleStringProperty("");
     private final StringProperty addressProperty = new SimpleStringProperty("");
-    // 'deep' state
+    // 'deep' state. need a better example
     private final ObjectProperty<Contact> contact = new SimpleObjectProperty<>();
     // derived states. this is so cool
     private final BooleanBinding validContact = contact.isNotNull();
