@@ -34,11 +34,6 @@ native headless platform (JavaFX 26 or newer):
 env -u DISPLAY JBANG_APP_JAVA_OPTIONS='-Dglass.platform=Headless -Dtestfx.robot=glass' ./jbang testApp@.
 ```
 
-This was validated with the project's JavaFX 27 dependency and requires neither
-Monocle nor Xvfb. Other operating systems have not been verified. TestFX may
-print JavaFX module-access exceptions during setup and cleanup, and Java may
-warn about native access; check the JUnit report for the test result.
-
 ## Noteworthy
 
 - The `main` in [App](src/java/hello/App.java) is a lie, use _any_ other main 
@@ -53,7 +48,13 @@ warn about native access; check the JUnit report for the test result.
   properties and pojos within projso and that's it.
 - `feedbackBinding` lets a property send its normalized value back to a bound
   property, keeping connected reactive state consistent.
-- [TestFX][TestFX] looks like magic.
+- [TestFX][TestFX] looks like magic. It requires neither _Monocle_ nor _Xvfb_. 
+  Other operating systems have not been verified. TestFX may print JavaFX 
+  module-access exceptions during setup and cleanup, and Java may warn about 
+  native access, but it works. Check the JUnit report for the test results.
+- A `DebouncedProperty` implements yet another popylar reactive design pattern. 
+  For JavaFX though, it's important to override the bind/unbind methods so 
+  unidirectional bindings behave as expected.
 
 [scene-builder]: https://gluonhq.com/products/scene-builder/
 [TestFX]: https://github.com/TestFX/TestFX
