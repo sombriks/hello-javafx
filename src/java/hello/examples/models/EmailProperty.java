@@ -3,7 +3,9 @@ package hello.examples.models;
 import javafx.beans.binding.Bindings;
 import javafx.beans.binding.BooleanBinding;
 import javafx.beans.property.SimpleStringProperty;
+import javafx.beans.property.StringProperty;
 
+import java.util.Objects;
 import java.util.regex.Pattern;
 
 /**
@@ -46,6 +48,16 @@ public class EmailProperty extends SimpleStringProperty {
 
     public BooleanBinding validBinding() {
         return valid;
+    }
+
+    // so cool
+    public void feedbackBinding(StringProperty target) {
+        bindBidirectional(target);
+        addListener((observable, oldValue, newValue) -> {
+            if (!Objects.equals(target.get(), newValue)) {
+                target.set(newValue);
+            }
+        });
     }
 
     @Override

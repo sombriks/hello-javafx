@@ -51,6 +51,8 @@ warn about native access; check the JUnit report for the test result.
 - Deep reactivity is tricky, not because it's hard, but because the _model_ 
   approach is too flexible. Just create a pojo containing all the reactive 
   properties and pojos within projso and that's it.
+- `feedbackBinding` lets a property send its normalized value back to a bound
+  property, keeping connected reactive state consistent.
 - [TestFX][TestFX] looks like magic.
 
 [scene-builder]: https://gluonhq.com/products/scene-builder/

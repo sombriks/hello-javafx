@@ -8,7 +8,6 @@ import javafx.css.PseudoClass;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
-import javafx.scene.control.TextFormatter;
 import javafx.scene.layout.StackPane;
 
 public class FieldEmail extends StackPane implements FxmlComponent {
@@ -37,13 +36,7 @@ public class FieldEmail extends StackPane implements FxmlComponent {
     @FXML
     private void initialize() {
         labelEmail.setLabelFor(controlEmail);
-        controlEmail.textProperty().bindBidirectional(email);
-        controlEmail.textProperty().addListener((observable, oldValue, newValue) -> {
-            String sanitized = EmailProperty.sanitize(newValue);
-            if (!java.util.Objects.equals(sanitized, newValue)) {
-                controlEmail.setText(sanitized);
-            }
-        });
+        email.feedbackBinding(controlEmail.textProperty());
         email.addListener((observable, oldValue, newValue) -> updateValidationStyle());
         updateValidationStyle();
     }
