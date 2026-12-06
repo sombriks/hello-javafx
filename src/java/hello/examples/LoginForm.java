@@ -48,8 +48,12 @@ public class LoginForm extends StackPane implements FxmlComponent {
 
     @FXML
     private void initialize() {
-        bLogin.disableProperty().bind(model.getValid().not());
-        fieldEmail.getEmail().bindBidirectional(model.getEmail());
+        fieldEmail.emailProperty().bindBidirectional(model.getEmail());
+        fieldPassword.passwordProperty().bindBidirectional(model.getPassword());
+        bLogin.disableProperty().bind(model.getValid()
+                .and(fieldEmail.validBinding())
+                .and(fieldPassword.validBinding())
+                .not());
     }
 
 }

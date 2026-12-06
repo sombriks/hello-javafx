@@ -22,10 +22,6 @@ public class LoginModel {
         return new Login(email.get(), password.get());
     }, email, password);
 
-    public LoginModel() {
-//        validLogin.
-    }
-
     public StringProperty getEmail() {
         return email;
     }

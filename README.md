@@ -48,5 +48,10 @@ warn about native access; check the JUnit report for the test result.
   specifying the `type` as the component class is a good practice and IDEs will 
   use the hint to navigate between template and the Java code.
 - [SceneBuilder][scene-builder] helps and comes bundled with intellij.
+- Deep reactivity is tricky, not because it's hard, but because the _model_ 
+  approach is too flexible. Just create a pojo containing all the reactive 
+  properties and pojos within projso and that's it.
+- [TestFX][TestFX] looks like magic.
 
 [scene-builder]: https://gluonhq.com/products/scene-builder/
+[TestFX]: https://github.com/TestFX/TestFX

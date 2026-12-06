@@ -17,3 +17,11 @@
     -fx-spacing: 8px;
     -fx-alignment: center-right;
 }
+
+.email-field:valid, .password-field:valid {
+    -fx-control-inner-background: #e8f5e9;
+}
+
+.email-field:invalid, .password-field:invalid {
+    -fx-control-inner-background: #ffebee;
+}
