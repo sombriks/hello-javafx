@@ -1,9 +1,8 @@
 package hello.examples.controls;
 
 import hello.FxmlComponent;
-import javafx.beans.binding.Bindings;
+import hello.examples.models.EmailProperty;
 import javafx.beans.binding.BooleanBinding;
-import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.StringProperty;
 import javafx.css.PseudoClass;
 import javafx.fxml.FXML;
@@ -19,12 +18,7 @@ public class FieldEmail extends StackPane implements FxmlComponent {
         loadTemplate();
     }
 
-    private final StringProperty email = new SimpleStringProperty("");
-
-    private final BooleanBinding valid = Bindings.createBooleanBinding(() -> {
-        String value = email.get();
-        return value != null && value.matches("[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\\.[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+)*@[A-Za-z0-9]+(?:[A-Za-z0-9-]*[A-Za-z0-9])?(?:\\.[A-Za-z0-9]+(?:[A-Za-z0-9-]*[A-Za-z0-9])?)+");
-    }, email);
+    private final EmailProperty email = new EmailProperty();
 
     @FXML
     private Label labelEmail;
@@ -37,16 +31,19 @@ public class FieldEmail extends StackPane implements FxmlComponent {
     }
 
     public BooleanBinding validBinding() {
-        return valid;
+        return email.validBinding();
     }
 
     @FXML
     private void initialize() {
         labelEmail.setLabelFor(controlEmail);
         controlEmail.textProperty().bindBidirectional(email);
-        controlEmail.setTextFormatter(new TextFormatter<String>(change ->
-                change.getControlNewText().matches("[A-Za-z0-9.!#$%&'*+/=?^_`{|}~@-]*") ? change : null
-        ));
+        controlEmail.textProperty().addListener((observable, oldValue, newValue) -> {
+            String sanitized = EmailProperty.sanitize(newValue);
+            if (!java.util.Objects.equals(sanitized, newValue)) {
+                controlEmail.setText(sanitized);
+            }
+        });
         email.addListener((observable, oldValue, newValue) -> updateValidationStyle());
         updateValidationStyle();
     }
@@ -54,7 +51,8 @@ public class FieldEmail extends StackPane implements FxmlComponent {
     private void updateValidationStyle() {
         String value = email.get();
         boolean filled = value != null && !value.isEmpty();
-        controlEmail.pseudoClassStateChanged(VALID, filled && valid.get());
-        controlEmail.pseudoClassStateChanged(INVALID, filled && !valid.get());
+        boolean isValid = email.validBinding().get();
+        controlEmail.pseudoClassStateChanged(VALID, filled && isValid);
+        controlEmail.pseudoClassStateChanged(INVALID, filled && !isValid);
     }
 }

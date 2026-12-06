@@ -13,7 +13,7 @@ import javafx.beans.property.StringProperty;
  */
 public class LoginModel {
 
-    private final StringProperty email = new SimpleStringProperty();
+    private final EmailProperty email = new EmailProperty();
     private final StringProperty password = new SimpleStringProperty();
 
     private final BooleanBinding valid = email.isNotEmpty().and(password.isNotEmpty());
