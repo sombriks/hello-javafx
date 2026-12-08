@@ -1,0 +1,39 @@
+# sample requests for the
+# https://pokeapi.co/
+
+### List pokemons
+GET https://pokeapi.co/api/v2/pokemon
+
+### Get pokemon details
+GET https://pokeapi.co/api/v2/pokemon/468
+
+### Get pokemon by exact name
+GET https://pokeapi.co/api/v2/pokemon/pikachu
+
+### Search by part of a name: the API has no name filter, so filter the list locally.
+### For larger collections, follow the "next" URL until all pages have been fetched.
+GET https://pokeapi.co/api/v2/pokemon?limit=2000&offset=0
+
+> {%
+    const matches = response.body.results.filter(pokemon => pokemon.name.includes("pika"));
+    console.log(JSON.stringify(matches, null, 2));
+%}
+
+### Pokemon details include image URLs in sprites.front_default and
+### sprites.other["official-artwork"].front_default.
+GET https://pokeapi.co/api/v2/pokemon/pikachu
+
+### Example sprite URL returned by the details endpoint
+GET https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png
+
+### Example official artwork URL returned by the details endpoint
+GET https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png
+
+### get species
+GET https://pokeapi.co/api/v2/pokemon-species
+
+### get species detail
+GET https://pokeapi.co/api/v2/pokemon-species/5
+
+### get species detail by name
+GET https://pokeapi.co/api/v2/pokemon-species/vulpix
