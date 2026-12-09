@@ -15,20 +15,17 @@ import javafx.scene.layout.StackPane;
  */
 public class LoginForm extends StackPane implements FxmlComponent {
 
+    private final LoginModel model = new LoginModel();
+    @FXML
+    private FieldEmail fieldEmail;
+    @FXML
+    private FieldPassword fieldPassword;
+    @FXML
+    private Button bLogin;
+
     public LoginForm() {
         loadTemplate();
     }
-
-    private final LoginModel model = new LoginModel();
-
-    @FXML
-    private FieldEmail fieldEmail;
-
-    @FXML
-    private FieldPassword fieldPassword;
-
-    @FXML
-    private Button bLogin;
 
     @FXML
     private void cancel() {

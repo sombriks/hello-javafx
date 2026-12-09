@@ -15,7 +15,7 @@ import org.junit.platform.console.ConsoleLauncher;
 
 public class Project {
 
-    public static void main(String... args) {
+    static void main(String... args) {
         String mode = "run";
         if (args.length > 0) mode = args[0];
         var resut = switch (mode) {

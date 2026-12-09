@@ -13,9 +13,14 @@ import javafx.stage.Stage;
 
 public class App extends Application {
 
+    // fails due to missing module path configuration
+    public static void main(String... args) {
+        launch(args);
+    }
+
     @Override
     public void start(Stage stage) throws Exception {
-        BorderPane root = (BorderPane) FXMLLoader.load(getClass().getResource("App.fxml"));
+        BorderPane root = FXMLLoader.load(getClass().getResource("App.fxml"));
 
         Button b1 = (Button) root.lookup("#b1");
         b1.setOnAction(e -> root.setCenter(new Counter()));
@@ -34,10 +39,5 @@ public class App extends Application {
         stage.setScene(scene);
         stage.show();
         stage.centerOnScreen();
-    }
-
-    // fails due to missing module path configuration
-    public static void main(String... args) {
-        launch(args);
     }
 }

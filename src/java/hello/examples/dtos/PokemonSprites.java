@@ -7,7 +7,7 @@ public record PokemonSprites(
         String front_shiny,
         String front_female,
         Other other) {
-    public static record Other(
+    public record Other(
             @SerializedName("official-artwork") PokemonSprites official_artwork
     ) {
     }

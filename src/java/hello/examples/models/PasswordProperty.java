@@ -4,7 +4,7 @@ import javafx.beans.binding.Bindings;
 import javafx.beans.binding.BooleanBinding;
 import javafx.beans.property.SimpleStringProperty;
 
-public class PasswordProperty extends SimpleStringProperty implements FeedbackProperty {
+public class PasswordProperty extends SimpleStringProperty implements FeedbackStringProperty {
 
     private final BooleanBinding valid = Bindings.createBooleanBinding(
             () -> {

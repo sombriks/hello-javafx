@@ -32,14 +32,14 @@ public enum PokeApi {
     }
 
     public PokemonPage listPokemons(long offset, long limit) {
-        PokemonResults results =  Unirest.get("/pokemon")
+        PokemonResults results = Unirest.get("/pokemon")
                 .queryString(Map.of("limit", limit, "offset", offset))
                 .asObject(PokemonResults.class)
                 .getBody();
-            List<Pokemon> pokemons =  Arrays.stream(results.results()).map(result -> {
-                String name = result.name();
-                return getPokemon(name);
-            }).toList();
+        List<Pokemon> pokemons = Arrays.stream(results.results()).map(result -> {
+            String name = result.name();
+            return getPokemon(name);
+        }).toList();
         long count = results.count();
         boolean hasPrevious = results.previous() != null;
         boolean hasNext = results.next() != null;

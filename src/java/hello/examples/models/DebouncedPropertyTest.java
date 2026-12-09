@@ -1,7 +1,7 @@
 package hello.examples.models;
 
-import javafx.scene.Scene;
 import javafx.beans.property.SimpleStringProperty;
+import javafx.scene.Scene;
 import javafx.stage.Stage;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -26,7 +26,7 @@ class DebouncedPropertyTest {
 
     @Test
     void shouldDiscardRapidChangesAndCommitOnlyTheLatestAfterDelay(FxRobot robot) throws InterruptedException {
-        DebouncedProperty property = new DebouncedProperty(250);
+        DebouncedStringProperty property = new DebouncedStringProperty(250);
         List<String> observedValues = new ArrayList<>();
 
         robot.interact(() -> {
@@ -52,7 +52,7 @@ class DebouncedPropertyTest {
 
     @Test
     void shouldDebounceValuesFromBoundStringProperty(FxRobot robot) throws InterruptedException {
-        DebouncedProperty debounced = new DebouncedProperty(250);
+        DebouncedStringProperty debounced = new DebouncedStringProperty(250);
         SimpleStringProperty source = new SimpleStringProperty();
         List<String> sourceValues = new ArrayList<>();
         List<String> debouncedValues = new ArrayList<>();

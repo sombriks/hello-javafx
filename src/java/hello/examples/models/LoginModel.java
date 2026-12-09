@@ -4,10 +4,9 @@ import hello.examples.dtos.Login;
 import javafx.beans.binding.Bindings;
 import javafx.beans.binding.BooleanBinding;
 import javafx.beans.binding.ObjectBinding;
-import javafx.beans.property.StringProperty;
 
 /**
- * deep state on javafx: model definition
+ * 'deep' state on javafx via model definition
  */
 public class LoginModel {
 

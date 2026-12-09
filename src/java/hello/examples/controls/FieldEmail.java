@@ -3,7 +3,6 @@ package hello.examples.controls;
 import hello.FxmlComponent;
 import hello.examples.models.EmailProperty;
 import javafx.beans.binding.BooleanBinding;
-import javafx.beans.property.StringProperty;
 import javafx.css.PseudoClass;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
@@ -13,17 +12,15 @@ import javafx.scene.layout.StackPane;
 public class FieldEmail extends StackPane implements FxmlComponent {
     private static final PseudoClass VALID = PseudoClass.getPseudoClass("valid");
     private static final PseudoClass INVALID = PseudoClass.getPseudoClass("invalid");
+    private final EmailProperty email = new EmailProperty();
+    @FXML
+    private Label labelEmail;
+    @FXML
+    private TextField controlEmail;
+
     public FieldEmail() {
         loadTemplate();
     }
-
-    private final EmailProperty email = new EmailProperty();
-
-    @FXML
-    private Label labelEmail;
-
-    @FXML
-    private TextField controlEmail;
 
     public EmailProperty emailProperty() {
         return email;

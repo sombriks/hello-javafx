@@ -20,10 +20,6 @@ import javafx.scene.layout.StackPane;
  * event ingress and derived state
  */
 public class ContactForm extends StackPane implements FxmlComponent {
-    public ContactForm() {
-        loadTemplate();
-    }
-
     // atomic states
     private final StringProperty nameProperty = new SimpleStringProperty("");
     private final StringProperty addressProperty = new SimpleStringProperty("");
@@ -39,15 +35,16 @@ public class ContactForm extends StackPane implements FxmlComponent {
         }
         return new Contact(nameProperty.get(), addressProperty.get());
     }, nameProperty, addressProperty);
-
     @FXML
     private TextField nameControl;
-
     @FXML
     private TextArea addressControl;
-
     @FXML
     private Button bSave;
+
+    public ContactForm() {
+        loadTemplate();
+    }
 
     @FXML
     private void cancel() {

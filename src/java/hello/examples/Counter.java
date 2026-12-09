@@ -13,14 +13,13 @@ import javafx.scene.layout.StackPane;
  */
 public class Counter extends StackPane implements FxmlComponent {
 
+    private final IntegerProperty count = new SimpleIntegerProperty(0);
+    @FXML
+    private Button btn;
+
     public Counter() {
         loadTemplate();
     }
-
-    private final IntegerProperty count = new SimpleIntegerProperty(0);
-
-    @FXML
-    private Button btn;
 
     @FXML
     private void increment() {

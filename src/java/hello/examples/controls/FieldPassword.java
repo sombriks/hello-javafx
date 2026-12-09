@@ -13,17 +13,15 @@ import javafx.scene.layout.StackPane;
 public class FieldPassword extends StackPane implements FxmlComponent {
     private static final PseudoClass VALID = PseudoClass.getPseudoClass("valid");
     private static final PseudoClass INVALID = PseudoClass.getPseudoClass("invalid");
-    public FieldPassword() {
-        loadTemplate();
-    }
-
     private final PasswordProperty password = new PasswordProperty();
-
+    @FXML
+    public PasswordField controlPassword;
     @FXML
     private Label labelPassword;
 
-    @FXML
-    public PasswordField controlPassword;
+    public FieldPassword() {
+        loadTemplate();
+    }
 
     public StringProperty passwordProperty() {
         return password;

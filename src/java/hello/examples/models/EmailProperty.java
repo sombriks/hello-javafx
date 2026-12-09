@@ -9,7 +9,7 @@ import java.util.regex.Pattern;
 /**
  * now, this is more like a writable computed property, only better!
  */
-public class EmailProperty extends SimpleStringProperty implements FeedbackProperty {
+public class EmailProperty extends SimpleStringProperty implements FeedbackStringProperty {
 
     private static final Pattern ALLOWED_TEXT_PATTERN = Pattern.compile(
             "[A-Za-z0-9.!#$%&'*+/=?^_`{|}~@-]*"
@@ -41,7 +41,7 @@ public class EmailProperty extends SimpleStringProperty implements FeedbackPrope
                 sanitized.append(character);
             }
         }
-        return sanitized.toString();
+        return sanitized.toString().trim();
     }
 
     public BooleanBinding validBinding() {

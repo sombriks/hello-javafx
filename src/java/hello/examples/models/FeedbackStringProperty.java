@@ -5,11 +5,11 @@ import javafx.beans.property.StringProperty;
 
 import java.util.Objects;
 
-public interface FeedbackProperty extends Property<String> {
+public interface FeedbackStringProperty extends Property<String> {
 
     default void feedbackBinding(StringProperty target) {
         bindBidirectional(target);
-        addListener((observable, oldValue, newValue) -> {
+        addListener((_, _, newValue) -> {
             if (!Objects.equals(target.get(), newValue)) {
                 target.set(newValue);
             }

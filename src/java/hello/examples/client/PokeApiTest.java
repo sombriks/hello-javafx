@@ -2,20 +2,17 @@ package hello.examples.client;
 
 import hello.examples.dtos.Pokemon;
 import hello.examples.dtos.PokemonPage;
-import hello.examples.dtos.PokemonSpecies;
 import hello.examples.dtos.PokemonResults;
+import hello.examples.dtos.PokemonSpecies;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 class PokeApiTest {
 
     @Test
     void shouldListSpecies() {
-        PokemonResults pokemonResults = PokeApi.INSTANCE.listSpecies(0,50);
+        PokemonResults pokemonResults = PokeApi.INSTANCE.listSpecies(0, 50);
         assertNotNull(pokemonResults);
         assertEquals(50, pokemonResults.results().length);
     }
