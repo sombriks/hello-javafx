@@ -37,9 +37,9 @@ env -u DISPLAY JBANG_APP_JAVA_OPTIONS='-Dglass.platform=Headless -Dtestfx.robot=
 
 ## Noteworthy
 
-- Use `jbang idealize@sombriks/idealize -f src/java/{roject.java` to regenerate 
-  IntelliJ config files. The [idealize][idealize] project is still a work in 
-  progress.
+- Use `./jbang idealize@sombriks/idealize -f src/java/{roject.java` to 
+  regenerate IntelliJ config files. The [idealize][idealize] project is still a 
+  work in progress.
 - The `main` method in [App](src/java/hello/App.java) is a lie. Use any other 
   main method to call it unless you want to configure the module path manually.
 - For custom components with an associated FXML template, using `fx:root` and
@@ -90,4 +90,4 @@ propagation and derivation.
 A state machine asks: "Is this transition valid given the current invariants?"
 A state graph asks: "What derived state follows from this input?"
 
-So, state machines and state-based reactivity are two distinct concepts.
+So, state machines and state-based reactivity are two distinct beasts.
