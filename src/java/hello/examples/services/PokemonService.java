@@ -29,6 +29,10 @@ public class PokemonService extends Service<PokemonPage> {
         return offset;
     }
 
+    public void next() {
+        offset.set(offset.get() + limit.get());
+    }
+
     @Override
     protected Task<PokemonPage> createTask() {
         final long currentOffset = offset.get();
