@@ -9,6 +9,9 @@ import javafx.concurrent.Service;
 import javafx.concurrent.Task;
 import javafx.util.Duration;
 
+/**
+ * debounced, remote state
+ */
 public class PokemonService extends Service<PokemonPage> {
 
     private final LongProperty offset = new SimpleLongProperty(0);

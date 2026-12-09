@@ -14,6 +14,7 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @ExtendWith(ApplicationExtension.class)
 class DebouncedPropertyTest {
@@ -80,5 +81,24 @@ class DebouncedPropertyTest {
             assertEquals("latest", debounced.get());
             assertEquals(List.of("latest"), debouncedValues);
         });
+    }
+
+    @Test
+    void shouldDelayUnidirectionalBindingValues(FxRobot robot) throws InterruptedException {
+        DebouncedStringProperty debounced = new DebouncedStringProperty(250);
+        SimpleStringProperty source = new SimpleStringProperty();
+
+        robot.interact(() -> {
+            debounced.bind(source);
+            assertTrue(debounced.isBound());
+            source.set("latest");
+            assertNull(debounced.get());
+        });
+
+        Thread.sleep(150);
+        robot.interact(() -> assertNull(debounced.get()));
+
+        Thread.sleep(150);
+        robot.interact(() -> assertEquals("latest", debounced.get()));
     }
 }

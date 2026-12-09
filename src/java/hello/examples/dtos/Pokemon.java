@@ -4,7 +4,7 @@ public record Pokemon(
         long id,
         String name,
         boolean is_default,
-        PokemonItem species,
+        PokemonResource species,
         PokemonSprites sprites
 
 ) {

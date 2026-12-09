@@ -1,4 +1,4 @@
 package hello.examples.dtos;
 
-public record PokemonVariety(boolean is_default, PokemonItem pokemon) {
+public record PokemonVariety(boolean is_default, PokemonResource pokemon) {
 }

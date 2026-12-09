@@ -12,9 +12,9 @@ class PokeApiTest {
 
     @Test
     void shouldListSpecies() {
-        PokemonResults pokemonResults = PokeApi.INSTANCE.listSpecies(0, 50);
+        PokemonResults pokemonResults = PokeApi.INSTANCE.listSpecies(0, 5);
         assertNotNull(pokemonResults);
-        assertEquals(50, pokemonResults.results().length);
+        assertEquals(5, pokemonResults.results().length);
     }
 
     @Test

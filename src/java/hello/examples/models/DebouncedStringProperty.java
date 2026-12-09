@@ -13,6 +13,7 @@ import javafx.util.Duration;
 public class DebouncedStringProperty extends SimpleStringProperty {
 
     private final PauseTransition debounce = new PauseTransition();
+    private final SimpleStringProperty debouncedValue = new SimpleStringProperty();
     private final ChangeListener<String> sourceListener = (obs, oldVal, newVal) -> scheduleUpdate(newVal);
     private volatile long debounceTime;
     private String pendingValue;
@@ -26,7 +27,13 @@ public class DebouncedStringProperty extends SimpleStringProperty {
         super();
         validateDebounceTime(debounceTime);
         this.debounceTime = debounceTime;
-        this.debounce.setOnFinished(event -> super.set(pendingValue));
+        this.debounce.setOnFinished(event -> {
+            if (boundSource == null) {
+                super.set(pendingValue);
+            } else {
+                debouncedValue.set(pendingValue);
+            }
+        });
     }
 
     private static void validateDebounceTime(long debounceTime) {
@@ -62,12 +69,14 @@ public class DebouncedStringProperty extends SimpleStringProperty {
         if (observable == null) {
             throw new NullPointerException("Cannot bind to null");
         }
-        if (!observable.equals(this.boundSource)) {
-            unbind();
-            this.boundSource = observable;
-            this.boundSource.addListener(sourceListener);
-            scheduleUpdate(observable.getValue());
+        if (observable.equals(this.boundSource)) {
+            return;
         }
+        unbind();
+        super.bind(debouncedValue);
+        this.boundSource = observable;
+        this.boundSource.addListener(sourceListener);
+        scheduleUpdate(observable.getValue());
     }
 
     @Override
@@ -75,12 +84,9 @@ public class DebouncedStringProperty extends SimpleStringProperty {
         if (this.boundSource != null) {
             this.boundSource.removeListener(sourceListener);
             this.boundSource = null;
+            debounce.stop();
+            super.unbind();
         }
-    }
-
-    @Override
-    public boolean isBound() {
-        return this.boundSource != null;
     }
 
     private void scheduleUpdate(String newValue) {

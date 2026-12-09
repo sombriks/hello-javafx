@@ -15,7 +15,7 @@
                 <Insets bottom="8.0" left="8.0" right="8.0" top="8.0"/>
             </padding>
             <TextField fx:id="pokemonSearch" promptText="Pokémon Search..." HBox.hgrow="ALWAYS"/>
-            <Button onAction="#doSearch">Search</Button>
+            <Button onAction="#nextPage">Load more</Button>
         </HBox>
         <BorderPane fx:id="pokemonContent" VBox.vgrow="ALWAYS">
             <padding>
@@ -24,18 +24,12 @@
             <center>
                 <ListView fx:id="pokemonList"/>
             </center>
-            <right>
-                <StackPane fx:id="detailsPane">
-                    <BorderPane.margin>
-                        <Insets left="8.0"/>
-                    </BorderPane.margin>
-                </StackPane>
-            </right>
         </BorderPane>
     </VBox>
     <StackPane fx:id="loadingOverlay"
                visible="false" managed="false"
-               mouseTransparent="true">
+               mouseTransparent="true"
+               style="-fx-background-color: rgba(0, 0, 0, 0.25);">
         <VBox alignment="CENTER" spacing="10" maxWidth="220" maxHeight="120"
               style="-fx-background-color: white; -fx-background-radius: 12; -fx-padding: 20;">
             <ProgressIndicator/>
