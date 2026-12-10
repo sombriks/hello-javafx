@@ -13,7 +13,7 @@ public class LoginModel {
     private final EmailProperty email = new EmailProperty();
     private final PasswordProperty password = new PasswordProperty();
 
-    private final BooleanBinding valid = email.isNotEmpty().and(password.isNotEmpty());
+    private final BooleanBinding valid = email.validBinding().and(password.validBinding());
     private final ObjectBinding<Login> login = Bindings.createObjectBinding(() -> {
         if (email.isEmpty().or(password.isEmpty()).get()) return null;
         return new Login(email.get(), password.get());
@@ -31,7 +31,7 @@ public class LoginModel {
         return login;
     }
 
-    public BooleanBinding getValid() {
+    public BooleanBinding validBinding() {
         return valid;
     }
 

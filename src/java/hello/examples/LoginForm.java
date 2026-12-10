@@ -14,18 +14,20 @@ import javafx.scene.layout.StackPane;
  * deep state sample. Do it with property models
  */
 public class LoginForm extends StackPane implements FxmlComponent {
-
-    private final LoginModel model = new LoginModel();
-    @FXML
-    private FieldEmail fieldEmail;
-    @FXML
-    private FieldPassword fieldPassword;
-    @FXML
-    private Button bLogin;
-
     public LoginForm() {
         loadTemplate();
     }
+
+    private final LoginModel model = new LoginModel();
+
+    @FXML
+    private FieldEmail fieldEmail;
+
+    @FXML
+    private FieldPassword fieldPassword;
+
+    @FXML
+    private Button bLogin;
 
     @FXML
     private void cancel() {
@@ -45,12 +47,9 @@ public class LoginForm extends StackPane implements FxmlComponent {
 
     @FXML
     private void initialize() {
-        fieldEmail.emailProperty().bindBidirectional(model.getEmail());
+        model.getEmail().feedbackBinding(fieldEmail.emailProperty());
         model.getPassword().feedbackBinding(fieldPassword.passwordProperty());
-        bLogin.disableProperty().bind(model.getValid()
-                .and(fieldEmail.validBinding())
-                .and(fieldPassword.validBinding())
-                .not());
+        bLogin.disableProperty().bind(model.validBinding().not());
     }
 
 }
